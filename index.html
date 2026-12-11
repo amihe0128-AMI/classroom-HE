@@ -131,6 +131,31 @@ main.wrap.dashboard{position:relative;isolation:isolate;overflow:hidden;width:mi
 @media(min-width:891px){.project.has-class-book .dashgrid{grid-template-columns:minmax(0,1fr) minmax(0,2.64fr) minmax(0,1fr)}.project.has-class-book .dash-clock #clock{font-size:clamp(3rem,7.45vw,8.5rem)}}
 @media(max-width:890px){.project.has-class-book .dash-side.dash-left{grid-column:1/-1}}
 @media(max-width:555px){.dash-side.dash-left{grid-column:1/-1;grid-row:2}.dash-side:not(.dash-left){grid-column:1/-1;grid-row:3}.book-paper .entry-text{font-size:1rem}.book-paper.is-vertical{height:189px}}
+
+/* The riverbank sits under the dashboard cards, never over them. */
+#riverWalk{position:relative;isolation:isolate;height:clamp(100px,13vw,159px);margin:4px 0 0;overflow:hidden}
+#riverWalk[hidden]{display:none}
+#riverWalkers{position:absolute;inset:0;pointer-events:none}
+.river-track{position:absolute;inset:0 0 0 0;--dino-size:clamp(76px,12vw,154px);--walk-time:25s;--walk-delay:0s;--bank-height:0px}
+.river-track:nth-child(2){--dino-size:clamp(63px,9vw,122px);--walk-time:31s;--walk-delay:-17s;--bank-height:16px;opacity:.9;z-index:-1}
+.river-track:nth-child(3){--dino-size:clamp(57px,7.5vw,104px);--walk-time:37s;--walk-delay:-24s;--bank-height:28px;opacity:.85;z-index:-2}
+.river-carrier{position:absolute;left:0;right:var(--dino-size);bottom:var(--bank-height);animation:river-cross var(--walk-time) linear var(--walk-delay) infinite}
+.river-turn{width:var(--dino-size);animation:river-turn var(--walk-time) linear var(--walk-delay) infinite}
+.river-turn svg{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 3px #141c14b3);animation:river-step .9s ease-in-out infinite}
+.river-turn .river-leg{transform-box:fill-box;transform-origin:50% 5%;animation:river-leg .9s ease-in-out infinite alternate}
+.river-turn .river-leg-near{animation-delay:-.9s}
+@keyframes river-cross{0%,100%{transform:translateX(0%)}47%,52%{transform:translateX(100%)}97%{transform:translateX(0%)}}
+@keyframes river-turn{0%,47%{transform:scaleX(1)}52%,97%{transform:scaleX(-1)}100%{transform:scaleX(1)}}
+@keyframes river-step{0%,50%,100%{transform:translateY(0)}25%,75%{transform:translateY(-2px)}}
+@keyframes river-leg{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+#riverWalk.is-paused *{animation-play-state:paused}
+#riverPause{position:absolute;inset:0 0 auto auto;z-index:1;font-size:.74rem;min-height:38px;padding:4px 9px;background:#19251de8;color:#fff1cf}
+@media(prefers-reduced-motion:reduce){
+ #riverWalkers *{animation:none}
+ .river-track:nth-child(2) .river-carrier{transform:translateX(46%)}
+ .river-track:nth-child(3) .river-carrier{transform:translateX(91%)}
+ #riverPause{display:none}
+}
 </style></head>
 <body>
 <header><div class="wrap"><div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 4 52 13 56 37 39 55 17 53 5 35 8 14Z" fill="#271b15" stroke="#e1b468" stroke-width="2"/><path d="M17 40Q15 34 19 29L24 25L22 14L27 12L31 23L34 10L39 12L39 25L46 17L50 20L44 33L37 37L39 46L34 49L29 42L25 43L18 47L14 44Z" fill="#edc171"/><path d="M11 23 16 21M46 43l4-4" stroke="#a3754b" stroke-width="2"/></svg></div><div><small>史前河谷｜探險日誌</small><h1>恐龍任務教室</h1></div></div><div class="tools" aria-label="顯示模式"><button id="full">全螢幕</button><button id="project">投影模式</button><button id="exit" class="project-only">退出投影</button></div></div></header>
@@ -193,6 +218,7 @@ main.wrap.dashboard{position:relative;isolation:isolate;overflow:hidden;width:mi
 </section>
 </aside>
 </div>
+<div id="riverWalk" hidden><div id="riverWalkers" aria-hidden="true"></div><button type="button" id="riverPause">暫停恐龍</button></div>
 <p class="footer dash-foot teacher-ui">資料保存在目前的瀏覽器。換裝置前，可從教師設定匯出備份。</p>
 </main>
 <nav class="dash-dock teacher-ui" aria-label="底部功能列"><div class="dashboard-dock-inner">
@@ -301,10 +327,25 @@ function dino(id){
  ][i];
  const neck=i===2?'<path d="M125 128Q153 117 154 82L155 54Q156 40 179 42L196 46Q208 50 200 63Q195 70 176 67L181 107Q178 130 160 141Z" fill="'+c+'"/><circle cx="190" cy="53" r="3" fill="#252e25"/>':
  '<path d="M141 124Q154 106 162 90Q171 70 193 75L211 79Q223 84 221 96Q215 108 192 110L172 137Z" fill="'+c+'"/><circle cx="204" cy="86" r="3.4" fill="#252e25"/>';
- const front=i===3?'<path d="M157 125l25 10l7-6" fill="none" stroke="'+s+'" stroke-width="7" stroke-linecap="round"/>':'<path d="M149 140L146 171H165L166 138Z" fill="'+s+'"/>';
- return '<svg viewBox="0 0 240 190" aria-hidden="true"><ellipse cx="127" cy="174" rx="99" ry="10" fill="#264533" opacity=".28"/><path d="M66 128Q41 120 11 131Q30 145 83 146Z" fill="'+s+'"/><path d="M81 138L76 172H95L105 142Z" fill="'+s+'"/><path d="M50 127Q62 99 112 101Q151 98 177 126Q181 151 133 152H83Q55 152 50 127Z" fill="'+c+'"/>'+neck+features+front+'<path d="M112 141L114 173H133L136 140Z" fill="'+c+'"/><circle cx="97" cy="119" r="6" fill="'+s+'" opacity=".42"/><circle cx="119" cy="114" r="4" fill="'+s+'" opacity=".42"/></svg>';
+ const front=i===3?'<path d="M157 125l25 10l7-6" fill="none" stroke="'+s+'" stroke-width="7" stroke-linecap="round"/>':'<path class="river-leg" d="M149 140L146 171H165L166 138Z" fill="'+s+'"/>';
+ return '<svg viewBox="0 0 240 190" aria-hidden="true"><ellipse cx="127" cy="174" rx="99" ry="10" fill="#264533" opacity=".28"/><path d="M66 128Q41 120 11 131Q30 145 83 146Z" fill="'+s+'"/><path class="river-leg" d="M81 138L76 172H95L105 142Z" fill="'+s+'"/><path d="M50 127Q62 99 112 101Q151 98 177 126Q181 151 133 152H83Q55 152 50 127Z" fill="'+c+'"/>'+neck+features+front+'<path class="river-leg river-leg-near" d="M112 141L114 173H133L136 140Z" fill="'+c+'"/><circle cx="97" cy="119" r="6" fill="'+s+'" opacity=".42"/><circle cx="119" cy="114" r="4" fill="'+s+'" opacity=".42"/></svg>';
 }
 function egg(p){return '<svg viewBox="0 0 240 190" aria-hidden="true"><ellipse cx="120" cy="170" rx="84" ry="12" fill="#254834" opacity=".39"/><path d="M26 160Q74 134 120 153Q165 136 215 158L202 171H48Z" fill="#bc854b"/><path d="M63 121C63 88 94 29 121 29C153 29 181 90 181 121C181 152 158 168 121 168C82 168 63 152 63 121Z" fill="#fff1cb" stroke="#9c754e" stroke-width="4"/><g fill="#9bb278"><ellipse cx="94" cy="98" rx="10" ry="7" transform="rotate(-30 94 98)"/><ellipse cx="147" cy="113" rx="13" ry="8" transform="rotate(30 147 113)"/><ellipse cx="116" cy="136" rx="9" ry="6"/><ellipse cx="130" cy="65" rx="7" ry="5"/></g>'+(p>=.5?'<path d="M67 110L91 115L101 104L119 114L134 99L150 107L172 93" stroke="#886342" stroke-width="3" fill="none"/>':'')+'</svg>';}
+function renderRiver(g){
+ const ids=[...new Set([g.hatch,...g.collection.slice().reverse()])].filter(id=>Number.isInteger(id)&&id>=1&&id<=names.length).slice(0,3);
+ const bank=$('riverWalk'), layer=$('riverWalkers'), key=ids.join(',');
+ bank.hidden=!ids.length;
+ if(layer.dataset.walkers===key)return;
+ layer.dataset.walkers=key;
+ layer.replaceChildren(...ids.map(id=>{
+   const track=elem('div',undefined,'river-track'), carrier=elem('div',undefined,'river-carrier'), turn=elem('div',undefined,'river-turn');
+   turn.innerHTML=dino(id);carrier.append(turn);track.append(carrier);return track;
+ }));
+}
+$('riverPause').onclick=()=>{
+ const paused=$('riverWalk').classList.toggle('is-paused');
+ $('riverPause').textContent=paused?'繼續散步':'暫停恐龍';
+};
 function render(){
  const g=group();
  $('group').replaceChildren(...state.groups.map((x,i)=>{const o=elem('option',x.name);o.value=i;return o;}));$('group').value=state.active;
@@ -314,6 +355,7 @@ function render(){
  $('xp').max=g.goal;$('xp').value=Math.min(g.goal,g.done.length);
  $('hatchStatus').textContent=g.hatch?'孵化成功！這次找到 '+names[g.hatch-1]+'。':g.done.length?'再收集 '+(g.goal-g.done.length)+' 枚就會孵化。':'今天會遇到哪一隻恐龍？';
  $('sprite').innerHTML=g.hatch?dino(g.hatch):egg(g.done.length/g.goal);
+ renderRiver(g);
  $('newRound').disabled=!g.done.length&&!g.hatch;
  $('seats').replaceChildren(...Array.from({length:g.count},(_,i)=>{const n=i+1,skip=g.skip.includes(n),done=g.done.includes(n),b=elem('button',n+(done?' ✓':''),'seat');b.type='button';b.dataset.seat=n;b.disabled=skip||!!g.hatch;b.setAttribute('aria-pressed',String(done));b.setAttribute('aria-label',n+' 號'+(skip?'（空號）':done?'（已打卡）':''));return b;}));
  $('catalog').replaceChildren(...names.map((name,i)=>{const known=g.collection.includes(i+1),c=elem('div',undefined,'card'+(known?'':' locked'));const art=elem('div');art.innerHTML=dino(i+1);c.append(art,elem('span',known?name:'未發現'));return c;}));
