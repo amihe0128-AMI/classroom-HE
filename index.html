@@ -137,8 +137,16 @@ main.wrap.dashboard{position:relative;isolation:isolate;overflow:hidden;width:mi
 #riverWalk[hidden]{display:none}
 #riverWalkers{position:absolute;inset:0;pointer-events:none}
 .river-track{position:absolute;inset:0 0 0 0;--dino-size:clamp(76px,12vw,154px);--walk-time:25s;--walk-delay:0s;--bank-height:0px}
-.river-track:nth-child(2){--dino-size:clamp(63px,9vw,122px);--walk-time:31s;--walk-delay:-17s;--bank-height:16px;opacity:.9;z-index:-1}
-.river-track:nth-child(3){--dino-size:clamp(57px,7.5vw,104px);--walk-time:37s;--walk-delay:-24s;--bank-height:28px;opacity:.85;z-index:-2}
+.river-track{--bank-height:calc(var(--lane,0) * 8px);z-index:var(--layer,0)}
+.river-track:nth-child(5n+2),.river-track:nth-child(5n+3){--dino-size:clamp(65px,9vw,120px)}
+.river-track:nth-child(5n+4),.river-track:nth-child(5n+5){--dino-size:clamp(57px,7.5vw,100px)}
+#riverWalk.many-dinos{height:clamp(125px,16vw,177px)}
+.many-dinos .river-track{--dino-size:clamp(54px,8vw,112px);--bank-height:calc(var(--lane,0) * clamp(11px,1.4vw,21px))}
+.many-dinos .river-track:nth-child(5n+4),.many-dinos .river-track:nth-child(5n+5){--dino-size:clamp(46px,6.7vw,91px)}
+#riverCount{position:absolute;top:5px;left:0;z-index:6;background:#18231cdb;border-radius:20px;padding:5px 10px;color:#fff1cf;font-size:.78rem}
+#riverWalk #riverPause{z-index:6}
+@media(max-width:555px){.river-track:nth-child(n+17){display:none}}
+
 .river-carrier{position:absolute;left:0;right:var(--dino-size);bottom:var(--bank-height);animation:river-cross var(--walk-time) linear var(--walk-delay) infinite}
 .river-turn{width:var(--dino-size);animation:river-turn var(--walk-time) linear var(--walk-delay) infinite}
 .river-turn svg{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 3px #141c14b3);animation:river-step .9s ease-in-out infinite}
@@ -152,8 +160,7 @@ main.wrap.dashboard{position:relative;isolation:isolate;overflow:hidden;width:mi
 #riverPause{position:absolute;inset:0 0 auto auto;z-index:1;font-size:.74rem;min-height:38px;padding:4px 9px;background:#19251de8;color:#fff1cf}
 @media(prefers-reduced-motion:reduce){
  #riverWalkers *{animation:none}
- .river-track:nth-child(2) .river-carrier{transform:translateX(46%)}
- .river-track:nth-child(3) .river-carrier{transform:translateX(91%)}
+ .river-carrier{transform:translateX(calc(var(--still,0%) + var(--lane,0) * 4%))}
  #riverPause{display:none}
 }
 </style></head>
@@ -218,7 +225,7 @@ main.wrap.dashboard{position:relative;isolation:isolate;overflow:hidden;width:mi
 </section>
 </aside>
 </div>
-<div id="riverWalk" hidden><div id="riverWalkers" aria-hidden="true"></div><button type="button" id="riverPause">暫停恐龍</button></div>
+<div id="riverWalk" hidden><div id="riverWalkers" aria-hidden="true"></div><span id="riverCount"></span><button type="button" id="riverPause">暫停恐龍</button></div>
 <p class="footer dash-foot teacher-ui">資料保存在目前的瀏覽器。換裝置前，可從教師設定匯出備份。</p>
 </main>
 <nav class="dash-dock teacher-ui" aria-label="底部功能列"><div class="dashboard-dock-inner">
@@ -294,7 +301,8 @@ const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
 const list=(n,skip)=>Array.from({length:n},(_,i)=>i+1).filter(i=>!skip.includes(i));
 const numbers=(a,n)=>Array.isArray(a)?[...new Set(a.filter(v=>Number.isInteger(v)&&v>0&&v<=n))]:[];
 const clean=(s,n,fallback)=>typeof s==='string'&&s.trim()?s.trim().slice(0,n):fallback;
-const fresh=(name='第一組')=>({name,mission:'完成今天的小任務',count:6,goal:4,skip:[],done:[],hatch:null,collection:[],drawn:[],flow:[...defaults],step:0});
+const HERD_LIMIT=30;
+const fresh=(name='第一組')=>({name,mission:'完成今天的小任務',count:6,goal:4,skip:[],done:[],hatch:null,collection:[],herd:[],hatchTotal:0,drawn:[],flow:[...defaults],step:0});
 function normalize(d){
  if(!d||d.version!==1||!Array.isArray(d.groups)||!d.groups.length||d.groups.length>12)throw Error('這不是有效的恐龍教室備份。');
  const groups=d.groups.map((g,i)=>{
@@ -306,7 +314,9 @@ function normalize(d){
   const done=numbers(g.done,count).filter(x=>!skip.includes(x));
   const collection=numbers(g.collection,names.length);
   const hatch=collection.includes(g.hatch)?g.hatch:null;
-  return {uid:typeof g.uid==="string"&&/^[\w-]{1,80}$/.test(g.uid)?g.uid:"legacy-"+i,name:clean(g.name,30,'小組 '+(i+1)),mission:clean(g.mission,65,'完成今天的小任務'),count,skip,done,hatch,collection,drawn:numbers(g.drawn,count).filter(x=>!skip.includes(x)),goal:clamp(Number.isInteger(g.goal)?g.goal:4,1,count-skip.length),flow,step:clamp(Number.isInteger(g.step)?g.step:0,0,flow.length-1)};
+  const herd=Array.isArray(g.herd)?g.herd.slice(-HERD_LIMIT).filter(id=>collection.includes(id)):collection.slice();
+  const herdTotal=Number.isSafeInteger(g.hatchTotal)&&g.hatchTotal>=herd.length?g.hatchTotal:herd.length;
+  return {uid:typeof g.uid==="string"&&/^[\w-]{1,80}$/.test(g.uid)?g.uid:"legacy-"+i,name:clean(g.name,30,'小組 '+(i+1)),mission:clean(g.mission,65,'完成今天的小任務'),count,skip,done,hatch,collection,herd,hatchTotal:herdTotal,drawn:numbers(g.drawn,count).filter(x=>!skip.includes(x)),goal:clamp(Number.isInteger(g.goal)?g.goal:4,1,count-skip.length),flow,step:clamp(Number.isInteger(g.step)?g.step:0,0,flow.length-1)};
  });
  return {version:1,groups,active:clamp(Number.isInteger(d.active)?d.active:0,0,groups.length-1),sound:d.sound===true};
 }
@@ -331,14 +341,24 @@ function dino(id){
  return '<svg viewBox="0 0 240 190" aria-hidden="true"><ellipse cx="127" cy="174" rx="99" ry="10" fill="#264533" opacity=".28"/><path d="M66 128Q41 120 11 131Q30 145 83 146Z" fill="'+s+'"/><path class="river-leg" d="M81 138L76 172H95L105 142Z" fill="'+s+'"/><path d="M50 127Q62 99 112 101Q151 98 177 126Q181 151 133 152H83Q55 152 50 127Z" fill="'+c+'"/>'+neck+features+front+'<path class="river-leg river-leg-near" d="M112 141L114 173H133L136 140Z" fill="'+c+'"/><circle cx="97" cy="119" r="6" fill="'+s+'" opacity=".42"/><circle cx="119" cy="114" r="4" fill="'+s+'" opacity=".42"/></svg>';
 }
 function egg(p){return '<svg viewBox="0 0 240 190" aria-hidden="true"><ellipse cx="120" cy="170" rx="84" ry="12" fill="#254834" opacity=".39"/><path d="M26 160Q74 134 120 153Q165 136 215 158L202 171H48Z" fill="#bc854b"/><path d="M63 121C63 88 94 29 121 29C153 29 181 90 181 121C181 152 158 168 121 168C82 168 63 152 63 121Z" fill="#fff1cb" stroke="#9c754e" stroke-width="4"/><g fill="#9bb278"><ellipse cx="94" cy="98" rx="10" ry="7" transform="rotate(-30 94 98)"/><ellipse cx="147" cy="113" rx="13" ry="8" transform="rotate(30 147 113)"/><ellipse cx="116" cy="136" rx="9" ry="6"/><ellipse cx="130" cy="65" rx="7" ry="5"/></g>'+(p>=.5?'<path d="M67 110L91 115L101 104L119 114L134 99L150 107L172 93" stroke="#886342" stroke-width="3" fill="none"/>':'')+'</svg>';}
+let riverKey='';
 function renderRiver(g){
- const ids=[...new Set([g.hatch,...g.collection.slice().reverse()])].filter(id=>Number.isInteger(id)&&id>=1&&id<=names.length).slice(0,3);
- const bank=$('riverWalk'), layer=$('riverWalkers'), key=ids.join(',');
+ const ids=g.herd.slice().reverse(),bank=$('riverWalk'), layer=$('riverWalkers');
  bank.hidden=!ids.length;
- if(layer.dataset.walkers===key)return;
- layer.dataset.walkers=key;
- layer.replaceChildren(...ids.map(id=>{
+ $('riverCount').textContent='已孵化 '+g.hatchTotal+' 隻';
+ bank.classList.toggle('many-dinos',ids.length>6);
+ const key=g.uid+':'+g.hatchTotal+':'+ids.join(',');
+ if(riverKey===key)return;
+ riverKey=key;
+ layer.replaceChildren(...ids.map((id,i)=>{
    const track=elem('div',undefined,'river-track'), carrier=elem('div',undefined,'river-carrier'), turn=elem('div',undefined,'river-turn');
+   const lane=i%5, row=Math.floor(i/5), time=24+lane*5+(row%2)*4;
+   const phase=i===0 ? 0 : ((i*37)%100)/100;
+   track.style.setProperty('--lane',lane);
+   track.style.setProperty('--layer',4-lane);
+   track.style.setProperty('--walk-time',time+'s');
+   track.style.setProperty('--walk-delay',(-time*phase)+'s');
+   track.style.setProperty('--still',(row*20)+'%');
    turn.innerHTML=dino(id);carrier.append(turn);track.append(carrier);return track;
  }));
 }
@@ -363,7 +383,7 @@ function render(){
  $('drawResult').textContent=g.drawn.length?'最近：'+g.drawn.at(-1)+' 號':'';
  }
 function change(){persist();render();}
-function hatch(g){if(g.hatch||g.done.length<g.goal)return false;const available=names.map((_,i)=>i+1).filter(v=>!g.collection.includes(v));const pool=available.length?available:names.map((_,i)=>i+1);g.hatch=pool[Math.floor(Math.random()*pool.length)];if(!g.collection.includes(g.hatch))g.collection.push(g.hatch);return true;}
+function hatch(g){if(g.hatch||g.done.length<g.goal)return false;const available=names.map((_,i)=>i+1).filter(v=>!g.collection.includes(v));const pool=available.length?available:names.map((_,i)=>i+1);g.hatch=pool[Math.floor(Math.random()*pool.length)];if(!g.collection.includes(g.hatch))g.collection.push(g.hatch);g.herd.push(g.hatch);if(g.herd.length>HERD_LIMIT)g.herd.shift();g.hatchTotal+=1;return true;}
 $('seats').addEventListener('click',e=>{const b=e.target.closest('button[data-seat]');const g=group();if(!b||b.disabled||g.hatch)return;const n=Number(b.dataset.seat);g.done=g.done.includes(n)?g.done.filter(x=>x!==n):[...g.done,n];const hatched=hatch(g);change();const newButton=$('seats').querySelector('[data-seat="'+n+'"]');if(!hatched)newButton?.focus();if(hatched){$('sprite').classList.remove('blink');requestAnimationFrame(()=>$('sprite').classList.add('blink'));$('newRound').focus();}});
 $('newRound').onclick=()=>{const g=group();if(!g.hatch&&g.done.length&&!confirm('這輪還沒孵化，確定要清除本輪打卡嗎？'))return;g.done=[];g.hatch=null;change();};
 $('group').onchange=e=>{state.active=Number(e.target.value);change();};
