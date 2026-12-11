@@ -63,7 +63,6 @@ dialog#teacherJournal{width:min(900px,calc(100% - 20px));max-height:calc(100dvh 
 <div class="scene-inner"><div class="hero-clock"><div id="date"></div><div id="clock" class="clock"></div></div><div class="scene-copy"><span class="chip">🥚 恐龍孵化基地</span><small class="sector">史前河谷・孵化觀測站</small><h2 id="missionTitle"></h2><p>完成一個任務，就為恐龍蛋收集一枚化石。</p></div></div></div></section>
 <div class="layout">
 <div class="stack">
-<section class="panel"><h2>今日流程</h2><ol id="flow" class="flow"></ol><div class="row teacher-ui" style="margin-top:10px"><button id="prev">上一步</button><button id="next">下一步</button></div></section>
 <section class="panel"><h2>⏳ 探險倒數</h2><div id="timer" class="time">05:00</div><progress id="timerBar" class="bar" aria-label="倒數進度"></progress><div class="row teacher-ui"><button data-minute="3">3 分</button><button data-minute="5">5 分</button><button data-minute="10">10 分</button><button id="custom">自訂</button></div><div class="row teacher-ui" style="margin-top:8px"><button class="primary" id="go">開始</button><button id="reset">重設</button></div><p id="timerStatus" class="legend" role="status"></p></section>
 <section class="panel teacher-ui"><h2>🎲 隨機抽號</h2><p class="legend">同一輪不重複，會跳過設定的空號。</p><div class="row"><button id="draw" class="primary">抽一位</button><button id="drawReset">重開一輪</button><strong id="drawResult" role="status"></strong></div></section>
 </div>
@@ -81,7 +80,6 @@ dialog#teacherJournal{width:min(900px,calc(100% - 20px));max-height:calc(100dvh 
 <label>本輪任務<input id="editMission" required maxlength="65"></label>
 <div class="split"><label>最大座號<input id="editCount" type="number" required min="1" max="50"></label><label>孵化所需化石<input id="editGoal" type="number" required min="1" max="50"></label></div>
 <label>空號（例：2、5）<input id="editSkip" inputmode="text" maxlength="170"></label>
-<label>今日流程（一行一項）<textarea id="editFlow" rows="4" maxlength="900" required></textarea></label>
 <label class="check"><input id="editSound" type="checkbox">倒數結束播放提示音</label>
 <p id="settingsError" class="problem" role="status"></p><div class="row"><button class="primary" type="submit">儲存設定</button><button id="addGroup" type="button">新增小組</button><button id="export" type="button">下載備份</button><button id="import" type="button">匯入備份</button><input hidden type="file" accept=".json,application/json" id="file"></div>
 </form></dialog>
@@ -183,8 +181,6 @@ function render(){
  const g=group();
  $('group').replaceChildren(...state.groups.map((x,i)=>{const o=elem('option',x.name);o.value=i;return o;}));$('group').value=state.active;
  $('projectGroup').textContent=g.name;$('missionTitle').textContent=g.mission;
- $('flow').replaceChildren(...g.flow.map((x,i)=>{const it=elem('li',undefined,i===g.step?'active':i<g.step?'done':'');if(i===g.step)it.setAttribute('aria-current','step');it.append(elem('span',i<g.step?'✓':i+1,'step-icon'),elem('span',x));return it;}));
- $('prev').disabled=g.step===0;$('next').disabled=g.step>=g.flow.length-1;
  $('progressText').textContent='化石 '+g.done.length+'／'+g.goal;
  $('foundCount').textContent='圖鑑 '+g.collection.length+'／'+names.length;
  $('xp').max=g.goal;$('xp').value=Math.min(g.goal,g.done.length);
@@ -200,7 +196,6 @@ function change(){persist();render();}
 function hatch(g){if(g.hatch||g.done.length<g.goal)return false;const available=names.map((_,i)=>i+1).filter(v=>!g.collection.includes(v));const pool=available.length?available:names.map((_,i)=>i+1);g.hatch=pool[Math.floor(Math.random()*pool.length)];if(!g.collection.includes(g.hatch))g.collection.push(g.hatch);return true;}
 $('seats').addEventListener('click',e=>{const b=e.target.closest('button[data-seat]');const g=group();if(!b||b.disabled||g.hatch)return;const n=Number(b.dataset.seat);g.done=g.done.includes(n)?g.done.filter(x=>x!==n):[...g.done,n];const hatched=hatch(g);change();const newButton=$('seats').querySelector('[data-seat="'+n+'"]');if(!hatched)newButton?.focus();if(hatched){$('sprite').classList.remove('blink');requestAnimationFrame(()=>$('sprite').classList.add('blink'));$('newRound').focus();}});
 $('newRound').onclick=()=>{const g=group();if(!g.hatch&&g.done.length&&!confirm('這輪還沒孵化，確定要清除本輪打卡嗎？'))return;g.done=[];g.hatch=null;change();};
-$('prev').onclick=()=>{group().step--;change();};$('next').onclick=()=>{group().step++;change();};
 $('group').onchange=e=>{state.active=Number(e.target.value);change();};
 $('draw').onclick=()=>{const g=group(),p=list(g.count,g.skip).filter(n=>!g.drawn.includes(n));if(p.length){g.drawn.push(p[Math.floor(Math.random()*p.length)]);change();}};
 $('drawReset').onclick=()=>{group().drawn=[];change();};
@@ -223,23 +218,23 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.class
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else alert('這個瀏覽器不支援網頁全螢幕，可用瀏覽器的全螢幕選項。');}catch{alert('無法進入全螢幕，可用瀏覽器的全螢幕選項。');}};
 
 let adding=false;
-function fill(g){$('editName').value=g.name;$('editMission').value=g.mission;$('editCount').value=g.count;$('editGoal').value=g.goal;$('editSkip').value=g.skip.join('、');$('editFlow').value=g.flow.join('\n');$('editSound').checked=state.sound;$('settingsError').textContent='';}
+function fill(g){$('editName').value=g.name;$('editMission').value=g.mission;$('editCount').value=g.count;$('editGoal').value=g.goal;$('editSkip').value=g.skip.join('、');$('editSound').checked=state.sound;$('settingsError').textContent='';}
 $('settings').onclick=()=>{adding=false;fill(group());$('dialog').showModal();};
 $('close').onclick=()=>$('dialog').close();
 $('addGroup').onclick=()=>{if(state.groups.length>=12){$('settingsError').textContent='最多可新增 12 組。';return;}adding=true;fill(fresh('第 '+(state.groups.length+1)+' 組'));$('editName').focus();};
 $('form').onsubmit=e=>{
  e.preventDefault();
  const label=$('editName').value.trim(),mission=$('editMission').value.trim(),count=Number($('editCount').value),goal=Number($('editGoal').value);
- const raw=$('editSkip').value.normalize('NFKC').split(/[\s,、，]+/).filter(Boolean), flow=$('editFlow').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ const raw=$('editSkip').value.normalize('NFKC').split(/[\s,、，]+/).filter(Boolean);
  let error='';
- if(!label||!mission||!flow.length||flow.length>16||flow.some(x=>x.length>70))error='請填小組名稱和任務，流程可填 1～16 行，每行最多 70 字。';
+ if(!label||!mission)error='請填小組名稱和任務。';
  else if(raw.some(x=>!/^\d+$/.test(x)||+x<1||+x>count))error='空號必須是座號範圍內的數字。';
  const skip=[...new Set(raw.map(Number))];
  if(!error&&(goal>count-skip.length))error='孵化所需化石不能超過可打卡的人數。';
  if(error){$('settingsError').textContent=error;return;}
  const g=adding?fresh(label):group();
  if(!adding&&g.mission!==mission&&g.done.length&&!g.hatch&&!confirm('修改任務名稱會保留本輪打卡，確定要繼續嗎？'))return;
- Object.assign(g,{name:label,mission,count,goal,skip,flow,step:Math.min(g.step,flow.length-1),done:g.done.filter(n=>n<=count&&!skip.includes(n)),drawn:g.drawn.filter(n=>n<=count&&!skip.includes(n))});
+ Object.assign(g,{name:label,mission,count,goal,skip,done:g.done.filter(n=>n<=count&&!skip.includes(n)),drawn:g.drawn.filter(n=>n<=count&&!skip.includes(n))});
  hatch(g);
  if(adding){g.uid=globalThis.crypto?.randomUUID?.()||('local-'+Date.now()+'-'+Math.random().toString(36).slice(2));state.groups.push(g);state.active=state.groups.length-1;}
  state.sound=$('editSound').checked;if(state.sound)armSound();change();$('dialog').close();
