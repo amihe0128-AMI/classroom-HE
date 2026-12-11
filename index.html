@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172d26">
+<title>恐龍任務教室</title>
+<style>
+:root{font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:#193327;background:#f3efdf;--ink:#193327;--muted:#536655;--green:#274a39;--cream:#fffdf3;--line:#dcdcc9;--yellow:#f5d566;--pale:#e8f0d9}*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #956000;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.55}button,select{min-height:43px}button{color:var(--ink);font-weight:750;background:var(--cream);border:1px solid var(--line);border-radius:13px;padding:.52rem .85rem}button:hover:not(:disabled){filter:brightness(.96)}.primary{background:var(--yellow);border-color:#d2ae3d}.quiet{color:var(--muted)}header{color:#fff9e6;background:#172d26}header .wrap{display:flex;align-items:center;gap:13px;justify-content:space-between;padding-block:17px}.wrap{width:min(1400px,calc(100% - 42px));margin:auto}.brand{display:flex;align-items:center;gap:13px}.brand-mark{display:grid;place-items:center;border-radius:16px;background:#314e3b;width:53px;height:53px;font-size:29px}.brand h1{font-size:clamp(1.25rem,3.3vw,2rem);margin:0;letter-spacing:.06em}.brand small{color:#d3dfba;letter-spacing:.14em}.tools,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tools button{background:#243c31;border-color:#607361;color:#fffbe8}main.wrap{padding-block:20px 24px}.trail{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}.trail label{font-weight:800}.trail select{border-radius:12px;border:1px solid var(--line);padding:6px 12px;background:var(--cream);color:var(--ink);max-width:100%}.chip{display:inline-flex;align-items:center;gap:6px;padding:.37rem .7rem;color:#345030;background:var(--pale);border-radius:999px;font-weight:800}.layout{display:grid;grid-template-columns:minmax(250px,.75fr) minmax(0,1.55fr);gap:16px;align-items:start}.stack{display:grid;gap:16px;min-width:0}.panel{padding:17px;border-radius:23px;background:var(--cream);border:1px solid var(--line);box-shadow:0 4px 0 #dedbc9}.panel h2{margin:0 0 10px;font-size:1.18rem}.stage{min-width:0;border-radius:24px;overflow:hidden;background:#243f35;color:#fff9e8;border:1px solid #264639;box-shadow:0 5px 0 #d7d8c4}.scene{min-height:300px;position:relative;isolation:isolate;background:linear-gradient(178deg,#d9e9b1,#f4db92);color:var(--ink);overflow:hidden}.land{position:absolute;width:100%;height:100%;inset:0;z-index:-1}.scene-inner{padding:20px;display:grid;grid-template-columns:minmax(125px,1fr) minmax(120px,.9fr);min-height:300px;gap:8px}.scene-copy{align-self:start}.scene h2{margin:.32rem 0;font-size:clamp(1.45rem,3.9vw,2.8rem);line-height:1.16;overflow-wrap:anywhere}.scene p{margin:.35rem 0;overflow-wrap:anywhere}.sprite{position:relative;align-self:end;justify-self:center;width:min(100%,255px);min-width:0;filter:drop-shadow(0 9px 5px #10231840)}.sprite svg{width:100%;display:block}.stage-bottom{padding:16px 20px}.bar{width:100%;height:13px;accent-color:#f6d96a;display:block;margin:.6rem 0}.status{min-height:1.6em;margin:.25rem 0 0;color:#f9e995;overflow-wrap:anywhere}.flow{list-style:none;margin:0;padding:0;display:grid;gap:7px}.flow li{display:flex;align-items:center;gap:9px;border-radius:12px;padding:8px;background:#f3f1e5;overflow-wrap:anywhere}.flow li.active{background:#e5edce;outline:1px solid #9eb37e}.flow li.done{color:var(--muted)}.step-icon{display:grid;place-items:center;min-width:30px;height:30px;border-radius:9px;background:#fff9e5;font-weight:800}.time{font-size:clamp(2.7rem,9vw,4.5rem);font-variant-numeric:tabular-nums;font-weight:850;line-height:1.13;letter-spacing:-.03em}.clock{font-size:1.9rem;font-weight:850;font-variant-numeric:tabular-nums}.tick{border-left:3px solid #e0bd56;padding-left:10px;margin-bottom:10px}.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}.seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(53px,1fr));gap:7px}.seat{min-height:47px;padding:.4rem}.seat[aria-pressed=true]{background:#e5eecc;border-color:#8da76b}.seat:disabled{opacity:.46}.catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}.card{border-radius:14px;border:1px solid var(--line);padding:8px;text-align:center;background:#f5f3e6;font-size:.9rem;font-weight:750}.card svg{width:100%;height:56px}.locked svg{filter:grayscale(1) brightness(.62);opacity:.48}.footer{color:var(--muted);font-size:.88rem;margin-top:13px}.project-only{display:none}.project .teacher-ui{display:none!important}[hidden]{display:none!important}.project .project-only{display:inline-flex}.project .scene-inner,.project .scene{min-height:390px}.project .flow li{font-size:1.25rem}dialog{width:min(660px,calc(100% - 24px));max-height:90vh;border:1px solid var(--line);border-radius:22px;color:var(--ink);background:var(--cream);padding:20px}dialog::backdrop{background:#102219aa}dialog h2{margin:0}form label{display:grid;gap:4px;font-weight:750;margin:.7rem 0}input,textarea{width:100%;min-height:42px;min-width:0;background:#fff;border:1px solid #acb29d;border-radius:10px;padding:8px;color:var(--ink)}textarea{resize:vertical}input[type=checkbox]{width:1.2rem;min-height:0;height:1.2rem}.check{display:flex;align-items:center;gap:7px}.problem{color:#9a271c;font-weight:750}.spread{justify-content:space-between}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.legend{margin:0 0 10px;color:var(--muted);font-size:.9rem}.blink{animation:hop .55s ease-out}@keyframes hop{50%{transform:translateY(-18px) rotate(-5deg)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}@media(max-width:820px){.layout{grid-template-columns:1fr}.stage{grid-row:1}.wrap{width:calc(100% - 24px)}.scene-inner,.scene{min-height:250px}.project .scene-inner,.project .scene{min-height:280px}}@media(max-width:455px){header .wrap{align-items:flex-start}.brand-mark{display:none}.brand small{font-size:.72rem}.tools{justify-content:flex-end}.tools button{padding:.35rem .55rem}.project .tools button{display:none}.project .tools button.project-only{display:inline-flex}.scene-inner,.stage-bottom{padding:13px}.split{grid-template-columns:1fr}.panel{border-radius:17px}.time{font-size:3.6rem}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="brand"><div class="brand-mark" aria-hidden="true">🦴</div><div><small>侏羅紀探險基地</small><h1>恐龍任務教室</h1></div></div><div class="tools" aria-label="顯示模式"><button id="full">全螢幕</button><button id="project">投影模式</button><button id="exit" class="project-only">退出投影</button><button id="settings" class="teacher-ui">教師設定</button></div></div></header>
+<main class="wrap">
+<div class="trail"><div class="row"><label for="group">班級／小組</label><select id="group"></select><span id="projectGroup" class="project-only chip"></span></div><span class="chip">🧭 課堂探險站</span></div>
+<div class="layout">
+<div class="stack">
+<section class="panel"><div class="tick"><div id="date" class="quiet"></div><div id="clock" class="clock"></div></div><h2>今日流程</h2><ol id="flow" class="flow"></ol><div class="row teacher-ui" style="margin-top:10px"><button id="prev">上一步</button><button id="next">下一步</button></div></section>
+<section class="panel"><h2>⏳ 探險倒數</h2><div id="timer" class="time">05:00</div><progress id="timerBar" class="bar" aria-label="倒數進度"></progress><div class="row teacher-ui"><button data-minute="3">3 分</button><button data-minute="5">5 分</button><button data-minute="10">10 分</button><button id="custom">自訂</button></div><div class="row teacher-ui" style="margin-top:8px"><button class="primary" id="go">開始</button><button id="reset">重設</button></div><p id="timerStatus" class="legend" role="status"></p></section>
+<section class="panel teacher-ui"><h2>🎲 隨機抽號</h2><p class="legend">同一輪不重複，會跳過設定的空號。</p><div class="row"><button id="draw" class="primary">抽一位</button><button id="drawReset">重開一輪</button><strong id="drawResult" role="status"></strong></div></section>
+</div>
+<div class="stack stage-column">
+<section class="stage" aria-label="恐龍孵化基地">
+<div class="scene">
+<svg class="land" viewBox="0 0 860 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="638" cy="95" r="63" fill="#fff2b6"/><path d="M0 250Q100 112 207 210Q328 90 440 218L522 182L598 75L668 211Q747 136 860 223V340H0Z" fill="#97ad77"/><path d="M541 153L598 75L638 155L606 137L589 150L574 137Z" fill="#d3c792"/><path d="M0 275Q122 202 252 263Q390 184 510 267Q626 180 860 266V340H0Z" fill="#668555"/><path d="M0 312Q150 272 292 315Q485 250 625 309Q718 271 860 304V340H0Z" fill="#3e694d"/><path d="M0 340V291Q38 280 64 322Q55 296 87 276Q86 310 108 340ZM860 340V276Q822 276 795 320Q810 283 775 260Q775 296 746 340Z" fill="#2d573e"/>
+</svg>
+<div class="scene-inner"><div class="scene-copy"><span class="chip">🥚 恐龍孵化基地</span><h2 id="missionTitle"></h2><p>完成一個任務，就為恐龍蛋收集一枚化石。</p></div><div id="sprite" class="sprite" aria-hidden="true"></div></div></div>
+<div class="stage-bottom"><div class="row spread"><strong id="progressText"></strong><span id="foundCount"></span></div><progress id="xp" class="bar" aria-label="恐龍蛋孵化進度"></progress><p id="hatchStatus" class="status" role="status"></p></div></section>
+<section class="panel teacher-ui"><div class="row spread"><h2>🦴 任務打卡</h2><button id="newRound">下一輪孵化</button></div><p class="legend">依座號打卡；孵化前再點同一個座號可取消。只記這一輪，不做個人排行榜。</p><div class="seats" id="seats"></div></section>
+<section class="panel"><h2>📖 恐龍圖鑑</h2><div class="catalog" id="catalog"></div></section>
+</div></div>
+<p class="footer teacher-ui">資料保存在目前的瀏覽器。換裝置前，可從教師設定匯出備份。</p>
+</main>
+<dialog id="dialog"><form id="form"><div class="row spread"><h2>教師設定</h2><button id="close" type="button">關閉</button></div>
+<label>小組名稱<input id="editName" required maxlength="30"></label>
+<label>本輪任務<input id="editMission" required maxlength="65"></label>
+<div class="split"><label>最大座號<input id="editCount" type="number" required min="1" max="50"></label><label>孵化所需化石<input id="editGoal" type="number" required min="1" max="50"></label></div>
+<label>空號（例：2、5）<input id="editSkip" inputmode="text" maxlength="170"></label>
+<label>今日流程（一行一項）<textarea id="editFlow" rows="4" maxlength="900" required></textarea></label>
+<label class="check"><input id="editSound" type="checkbox">倒數結束播放提示音</label>
+<p id="settingsError" class="problem" role="status"></p><div class="row"><button class="primary" type="submit">儲存設定</button><button id="addGroup" type="button">新增小組</button><button id="export" type="button">下載備份</button><button id="import" type="button">匯入備份</button><input hidden type="file" accept=".json,application/json" id="file"></div>
+</form></dialog>
+<script>
+
+'use strict';
+const $=id=>document.getElementById(id);
+const KEY='classroom-he-dino-v1';
+const names=['三角龍','劍龍','腕龍','暴龍','甲龍','副櫛龍'];
+const colors=['#c78545','#73974e','#55a69d','#ba665b','#9070a7','#526fa5'];
+const shades=['#8f572b','#4c6630','#2d6c68','#823b42','#5d477b','#374d78'];
+const defaults=['準備上課','聽老師說明','完成今天的任務','收拾與回顧'];
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+const list=(n,skip)=>Array.from({length:n},(_,i)=>i+1).filter(i=>!skip.includes(i));
+const numbers=(a,n)=>Array.isArray(a)?[...new Set(a.filter(v=>Number.isInteger(v)&&v>0&&v<=n))]:[];
+const clean=(s,n,fallback)=>typeof s==='string'&&s.trim()?s.trim().slice(0,n):fallback;
+const fresh=(name='第一組')=>({name,mission:'完成今天的小任務',count:6,goal:4,skip:[],done:[],hatch:null,collection:[],drawn:[],flow:[...defaults],step:0});
+function normalize(d){
+ if(!d||d.version!==1||!Array.isArray(d.groups)||!d.groups.length||d.groups.length>12)throw Error('這不是有效的恐龍教室備份。');
+ const groups=d.groups.map((g,i)=>{
+  if(!g||typeof g!=='object')throw Error('備份的小組格式不正確。');
+  const count=Number.isInteger(g.count)?clamp(g.count,1,50):6, skip=numbers(g.skip,count);
+  if(skip.length===count)skip.pop();
+  const flow=Array.isArray(g.flow)?g.flow.filter(x=>typeof x==='string'&&x.trim()).slice(0,16).map(x=>x.trim().slice(0,70)):[];
+  if(!flow.length)flow.push(...defaults);
+  const done=numbers(g.done,count).filter(x=>!skip.includes(x));
+  const collection=numbers(g.collection,names.length);
+  const hatch=collection.includes(g.hatch)?g.hatch:null;
+  return {name:clean(g.name,30,'小組 '+(i+1)),mission:clean(g.mission,65,'完成今天的小任務'),count,skip,done,hatch,collection,drawn:numbers(g.drawn,count).filter(x=>!skip.includes(x)),goal:clamp(Number.isInteger(g.goal)?g.goal:4,1,count-skip.length),flow,step:clamp(Number.isInteger(g.step)?g.step:0,0,flow.length-1)};
+ });
+ return {version:1,groups,active:clamp(Number.isInteger(d.active)?d.active:0,0,groups.length-1),sound:d.sound===true};
+}
+let state={version:1,groups:[fresh()],active:0,sound:false}, storageOK=true;
+try{const saved=localStorage.getItem(KEY);if(saved)state=normalize(JSON.parse(saved));}catch{storageOK=false;}
+const group=()=>state.groups[state.active];
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true;}catch{storageOK=false;}document.querySelector('.footer').textContent=storageOK?'資料保存在目前的瀏覽器。換裝置前，可從教師設定匯出備份。':'瀏覽器無法儲存；關閉前請從教師設定下載備份。';}
+function elem(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e;}
+function dino(id){
+ const i=id-1,c=colors[i],s=shades[i];
+ const features=[
+ '<path d="M147 91Q118 53 152 48Q171 46 182 69L191 83Z" fill="#e4ab66"/><path d="M174 72L186 52L184 75M197 85L219 71L203 94" fill="#f9e2aa" stroke="#664932" stroke-width="2"/>',
+ '<path d="M54 112L62 84L79 105L93 74L108 98L126 69L138 100L153 81L163 112Z" fill="#edb951"/>',
+ '',
+ '<path d="M178 103Q196 111 219 101" fill="none" stroke="#743744" stroke-width="3"/><path d="M184 106L189 113L194 107L200 111L205 106" fill="#ffe1b8"/>',
+ '<path d="M54 126Q70 90 113 91Q157 91 165 125Z" fill="#bfa1d2"/><path d="M72 104L80 95L91 101M100 101L112 91L122 101M132 103L144 96L152 107" stroke="#765684" stroke-width="4" fill="none"/><circle cx="32" cy="136" r="15" fill="#9979af"/>',
+ '<path d="M171 77Q162 49 130 60Q143 37 168 49Q181 55 191 79Z" fill="#eac16d"/>'
+ ][i];
+ const neck=i===2?'<path d="M125 128Q153 117 154 82L155 54Q156 40 179 42L196 46Q208 50 200 63Q195 70 176 67L181 107Q178 130 160 141Z" fill="'+c+'"/><circle cx="190" cy="53" r="3" fill="#252e25"/>':
+ '<path d="M141 124Q154 106 162 90Q171 70 193 75L211 79Q223 84 221 96Q215 108 192 110L172 137Z" fill="'+c+'"/><circle cx="204" cy="86" r="3.4" fill="#252e25"/>';
+ const front=i===3?'<path d="M157 125l25 10l7-6" fill="none" stroke="'+s+'" stroke-width="7" stroke-linecap="round"/>':'<path d="M149 140L146 171H165L166 138Z" fill="'+s+'"/>';
+ return '<svg viewBox="0 0 240 190" aria-hidden="true"><ellipse cx="127" cy="174" rx="99" ry="10" fill="#264533" opacity=".28"/><path d="M66 128Q41 120 11 131Q30 145 83 146Z" fill="'+s+'"/><path d="M81 138L76 172H95L105 142Z" fill="'+s+'"/><path d="M50 127Q62 99 112 101Q151 98 177 126Q181 151 133 152H83Q55 152 50 127Z" fill="'+c+'"/>'+neck+features+front+'<path d="M112 141L114 173H133L136 140Z" fill="'+c+'"/><circle cx="97" cy="119" r="6" fill="'+s+'" opacity=".42"/><circle cx="119" cy="114" r="4" fill="'+s+'" opacity=".42"/></svg>';
+}
+function egg(p){return '<svg viewBox="0 0 240 190" aria-hidden="true"><ellipse cx="120" cy="170" rx="84" ry="12" fill="#254834" opacity=".39"/><path d="M26 160Q74 134 120 153Q165 136 215 158L202 171H48Z" fill="#bc854b"/><path d="M63 121C63 88 94 29 121 29C153 29 181 90 181 121C181 152 158 168 121 168C82 168 63 152 63 121Z" fill="#fff1cb" stroke="#9c754e" stroke-width="4"/><g fill="#9bb278"><ellipse cx="94" cy="98" rx="10" ry="7" transform="rotate(-30 94 98)"/><ellipse cx="147" cy="113" rx="13" ry="8" transform="rotate(30 147 113)"/><ellipse cx="116" cy="136" rx="9" ry="6"/><ellipse cx="130" cy="65" rx="7" ry="5"/></g>'+(p>=.5?'<path d="M67 110L91 115L101 104L119 114L134 99L150 107L172 93" stroke="#886342" stroke-width="3" fill="none"/>':'')+'</svg>';}
+function render(){
+ const g=group();
+ $('group').replaceChildren(...state.groups.map((x,i)=>{const o=elem('option',x.name);o.value=i;return o;}));$('group').value=state.active;
+ $('projectGroup').textContent=g.name;$('missionTitle').textContent=g.mission;
+ $('flow').replaceChildren(...g.flow.map((x,i)=>{const it=elem('li',undefined,i===g.step?'active':i<g.step?'done':'');if(i===g.step)it.setAttribute('aria-current','step');it.append(elem('span',i<g.step?'✓':i+1,'step-icon'),elem('span',x));return it;}));
+ $('prev').disabled=g.step===0;$('next').disabled=g.step>=g.flow.length-1;
+ $('progressText').textContent='化石 '+g.done.length+'／'+g.goal;
+ $('foundCount').textContent='圖鑑 '+g.collection.length+'／'+names.length;
+ $('xp').max=g.goal;$('xp').value=Math.min(g.goal,g.done.length);
+ $('hatchStatus').textContent=g.hatch?'孵化成功！這次找到 '+names[g.hatch-1]+'。':g.done.length?'再收集 '+(g.goal-g.done.length)+' 枚就會孵化。':'今天會遇到哪一隻恐龍？';
+ $('sprite').innerHTML=g.hatch?dino(g.hatch):egg(g.done.length/g.goal);
+ $('newRound').disabled=!g.done.length&&!g.hatch;
+ $('seats').replaceChildren(...Array.from({length:g.count},(_,i)=>{const n=i+1,skip=g.skip.includes(n),done=g.done.includes(n),b=elem('button',n+(done?' ✓':''),'seat');b.type='button';b.dataset.seat=n;b.disabled=skip||!!g.hatch;b.setAttribute('aria-pressed',String(done));b.setAttribute('aria-label',n+' 號'+(skip?'（空號）':done?'（已打卡）':''));return b;}));
+ $('catalog').replaceChildren(...names.map((name,i)=>{const known=g.collection.includes(i+1),c=elem('div',undefined,'card'+(known?'':' locked'));const art=elem('div');art.innerHTML=dino(i+1);c.append(art,elem('span',known?name:'未發現'));return c;}));
+ $('draw').disabled=g.drawn.length>=g.count-g.skip.length;
+ $('drawResult').textContent=g.drawn.length?'最近：'+g.drawn.at(-1)+' 號':'';
+ }
+function change(){persist();render();}
+function hatch(g){if(g.hatch||g.done.length<g.goal)return false;const available=names.map((_,i)=>i+1).filter(v=>!g.collection.includes(v));const pool=available.length?available:names.map((_,i)=>i+1);g.hatch=pool[Math.floor(Math.random()*pool.length)];if(!g.collection.includes(g.hatch))g.collection.push(g.hatch);return true;}
+$('seats').addEventListener('click',e=>{const b=e.target.closest('button[data-seat]');const g=group();if(!b||b.disabled||g.hatch)return;const n=Number(b.dataset.seat);g.done=g.done.includes(n)?g.done.filter(x=>x!==n):[...g.done,n];const hatched=hatch(g);change();const newButton=$('seats').querySelector('[data-seat="'+n+'"]');if(!hatched)newButton?.focus();if(hatched){$('sprite').classList.remove('blink');requestAnimationFrame(()=>$('sprite').classList.add('blink'));$('newRound').focus();}});
+$('newRound').onclick=()=>{const g=group();if(!g.hatch&&g.done.length&&!confirm('這輪還沒孵化，確定要清除本輪打卡嗎？'))return;g.done=[];g.hatch=null;change();};
+$('prev').onclick=()=>{group().step--;change();};$('next').onclick=()=>{group().step++;change();};
+$('group').onchange=e=>{state.active=Number(e.target.value);change();};
+$('draw').onclick=()=>{const g=group(),p=list(g.count,g.skip).filter(n=>!g.drawn.includes(n));if(p.length){g.drawn.push(p[Math.floor(Math.random()*p.length)]);change();}};
+$('drawReset').onclick=()=>{group().drawn=[];change();};
+
+const wallTime=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+const wallDate=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',month:'long',day:'numeric',weekday:'long'});
+let total=300000,remaining=total,until=null,soundContext;
+function armSound(){if(!state.sound)return;try{const A=window.AudioContext||window.webkitAudioContext;if(A){soundContext??=new A();soundContext.resume().catch(()=>{});}}catch{}}
+function beep(){if(!state.sound||!soundContext||soundContext.state!=='running')return;const o=soundContext.createOscillator(),g=soundContext.createGain(),t=soundContext.currentTime;o.frequency.value=660;g.gain.setValueAtTime(.085,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(g);g.connect(soundContext.destination);o.start(t);o.stop(t+.46);}
+function timerPaint(){const sec=Math.ceil(remaining/1000);$('timer').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');$('timerBar').max=total;$('timerBar').value=remaining;$('go').textContent=until?'暫停':remaining===total||remaining===0?'開始':'繼續';}
+function setDuration(min){until=null;total=remaining=min*60000;$('timerStatus').textContent='';timerPaint();}
+function tick(){const now=Date.now();$('clock').textContent=wallTime.format(now);$('date').textContent=wallDate.format(now);if(until!==null){remaining=Math.max(0,until-now);if(!remaining){until=null;$('timerStatus').textContent='時間到！';beep();}timerPaint();}}
+$('go').onclick=()=>{if(until){remaining=Math.max(0,until-Date.now());until=null;}else{armSound();if(!remaining)remaining=total;until=Date.now()+remaining;$('timerStatus').textContent='';}timerPaint();};
+$('reset').onclick=()=>setDuration(total/60000);
+document.querySelectorAll('[data-minute]').forEach(b=>b.onclick=()=>setDuration(Number(b.dataset.minute)));
+$('custom').onclick=()=>{const v=prompt('倒數幾分鐘？（1～120 分）',String(total/60000));if(v===null)return;const n=Number(v);if(Number.isInteger(n)&&n>=1&&n<=120)setDuration(n);else alert('請輸入 1 到 120 的整數。');};
+$('project').onclick=()=>{document.body.classList.add('project');$('group').hidden=true;document.querySelector('label[for=group]').hidden=true;$('exit').focus();};
+$('exit').onclick=()=>{document.body.classList.remove('project');$('group').hidden=false;document.querySelector('label[for=group]').hidden=false;$('project').focus();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('project')&&!$('dialog').open)$('exit').click();});
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else alert('這個瀏覽器不支援網頁全螢幕，可用瀏覽器的全螢幕選項。');}catch{alert('無法進入全螢幕，可用瀏覽器的全螢幕選項。');}};
+
+let adding=false;
+function fill(g){$('editName').value=g.name;$('editMission').value=g.mission;$('editCount').value=g.count;$('editGoal').value=g.goal;$('editSkip').value=g.skip.join('、');$('editFlow').value=g.flow.join('\n');$('editSound').checked=state.sound;$('settingsError').textContent='';}
+$('settings').onclick=()=>{adding=false;fill(group());$('dialog').showModal();};
+$('close').onclick=()=>$('dialog').close();
+$('addGroup').onclick=()=>{if(state.groups.length>=12){$('settingsError').textContent='最多可新增 12 組。';return;}adding=true;fill(fresh('第 '+(state.groups.length+1)+' 組'));$('editName').focus();};
+$('form').onsubmit=e=>{
+ e.preventDefault();
+ const label=$('editName').value.trim(),mission=$('editMission').value.trim(),count=Number($('editCount').value),goal=Number($('editGoal').value);
+ const raw=$('editSkip').value.normalize('NFKC').split(/[\s,、，]+/).filter(Boolean), flow=$('editFlow').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ let error='';
+ if(!label||!mission||!flow.length||flow.length>16||flow.some(x=>x.length>70))error='請填小組名稱和任務，流程可填 1～16 行，每行最多 70 字。';
+ else if(raw.some(x=>!/^\d+$/.test(x)||+x<1||+x>count))error='空號必須是座號範圍內的數字。';
+ const skip=[...new Set(raw.map(Number))];
+ if(!error&&(goal>count-skip.length))error='孵化所需化石不能超過可打卡的人數。';
+ if(error){$('settingsError').textContent=error;return;}
+ const g=adding?fresh(label):group();
+ if(!adding&&g.mission!==mission&&g.done.length&&!g.hatch&&!confirm('修改任務名稱會保留本輪打卡，確定要繼續嗎？'))return;
+ Object.assign(g,{name:label,mission,count,goal,skip,flow,step:Math.min(g.step,flow.length-1),done:g.done.filter(n=>n<=count&&!skip.includes(n)),drawn:g.drawn.filter(n=>n<=count&&!skip.includes(n))});
+ hatch(g);
+ if(adding){state.groups.push(g);state.active=state.groups.length-1;}
+ state.sound=$('editSound').checked;if(state.sound)armSound();change();$('dialog').close();
+};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=elem('a');a.href=url;a.download='恐龍任務教室備份.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{if(file.size>1000000)throw Error('備份檔案太大。');const candidate=normalize(JSON.parse(await file.text()));if(!confirm('匯入會覆蓋這台裝置上的所有小組資料。確定繼續？'))return;state=candidate;state.groups.forEach(hatch);change();$('dialog').close();}catch(err){$('settingsError').textContent=err instanceof SyntaxError?'無法讀取 JSON 備份。':err.message;}};
+render();persist();tick();timerPaint();setInterval(tick,150);
+</script></body></html>
